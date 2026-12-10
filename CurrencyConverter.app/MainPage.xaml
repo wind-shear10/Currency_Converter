@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:CurrencyConverter.core.ViewModels;assembly=CurrencyConverter.core"
+             x:Class="CurrencyConverter.app.MainPage" x:DataType="vm:ConverterViewModel">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="14" MaximumWidthRequest="720">
+            <Label Text="Конвертер валют" FontSize="30" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <Label Text="Дата" VerticalOptions="Center" />
+                <DatePicker x:Name="RateDatePicker" Grid.Column="1" Date="{Binding SelectedDate, Mode=OneWay}"
+                            MaximumDate="{Binding Today}" Format="dd.MM.yyyy" />
+                <Button x:Name="ApplyDateButton" Grid.Column="2" Text="Применить дату" Clicked="OnApplyDate" />
+            </Grid>
+            <Label Text="{Binding RateLabel}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#12675D, Dark=#78D3C2}" />
+            <Grid ColumnDefinitions="3*,2*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="8">
+                <Label Text="Валюта" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="Сумма" FontAttributes="Bold" />
+                <Picker Grid.Row="1" Title="Из валюты" ItemsSource="{Binding Currencies}" SelectedItem="{Binding SourceCurrency, Mode=TwoWay}" />
+                <Entry Grid.Row="1" Grid.Column="1" Text="{Binding LeftText, Mode=TwoWay}" Keyboard="Numeric" MaxLength="35" SemanticProperties.Description="Исходная сумма" />
+                <Picker Grid.Row="2" Title="В валюту" ItemsSource="{Binding Currencies}" SelectedItem="{Binding TargetCurrency, Mode=TwoWay}" />
+                <Entry Grid.Row="2" Grid.Column="1" Text="{Binding RightText, Mode=TwoWay}" Keyboard="Numeric" MaxLength="35" SemanticProperties.Description="Вторая сумма" />
+            </Grid>
+            <Label Text="{Binding Status}" />
+            <Label Text="Курсы валют, API" TextDecorations="Underline" HorizontalOptions="Start">
+                <Label.GestureRecognizers><TapGestureRecognizer Tapped="OnSourceTapped" /></Label.GestureRecognizers>
+            </Label>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

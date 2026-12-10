@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.app", "CurrencyConverter.app\CurrencyConverter.app.csproj", "{562FBEC5-423D-493D-9E68-FF67E7A1D4F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.core", "CurrencyConverter.core\CurrencyConverter.core.csproj", "{1AAEB228-5592-403A-A66B-EC8E661E38AE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.Api", "CurrencyConverter.Api\CurrencyConverter.Api.csproj", "{BC83B87F-ED25-4CCA-8AFC-FC30E8AAF758}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CurrencyConverter.Tests", "CurrencyConverter.Tests\CurrencyConverter.Tests.csproj", "{88094C62-574F-47CF-A636-E5668EFE71A6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{562FBEC5-423D-493D-9E68-FF67E7A1D4F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{562FBEC5-423D-493D-9E68-FF67E7A1D4F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{562FBEC5-423D-493D-9E68-FF67E7A1D4F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{562FBEC5-423D-493D-9E68-FF67E7A1D4F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1AAEB228-5592-403A-A66B-EC8E661E38AE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1AAEB228-5592-403A-A66B-EC8E661E38AE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1AAEB228-5592-403A-A66B-EC8E661E38AE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1AAEB228-5592-403A-A66B-EC8E661E38AE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BC83B87F-ED25-4CCA-8AFC-FC30E8AAF758}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BC83B87F-ED25-4CCA-8AFC-FC30E8AAF758}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BC83B87F-ED25-4CCA-8AFC-FC30E8AAF758}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BC83B87F-ED25-4CCA-8AFC-FC30E8AAF758}.Release|Any CPU.Build.0 = Release|Any CPU
+		{88094C62-574F-47CF-A636-E5668EFE71A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88094C62-574F-47CF-A636-E5668EFE71A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88094C62-574F-47CF-A636-E5668EFE71A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88094C62-574F-47CF-A636-E5668EFE71A6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
