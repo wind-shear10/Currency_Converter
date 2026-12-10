@@ -12,5 +12,36 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet workload install maui-windows
       - run: dotnet test CurrencyConverter.Tests/CurrencyConverter.Tests.csproj -c Release
-      - run: dotnet build CurrencyConverter.Api/CurrencyConverter.Api.csproj -c Release
-      - run: dotnet build CurrencyConverter.app/CurrencyConverter.app.csproj -c Release -f net10.0-windows10.0.19041.0
+      - run: dotnet publish CurrencyConverter.Api/CurrencyConverter.Api.csproj -c Release -r win-x64 --self-contained true -o dist/api
+      - run: >
+          dotnet publish CurrencyConverter.app/CurrencyConverter.app.csproj -c Release
+          -f net10.0-windows10.0.19041.0 -p:RuntimeIdentifierOverride=win-x64
+          --self-contained true -p:WindowsAppSDKSelfContained=true -o dist/app
+      - name: Package Windows app and local API
+        shell: pwsh
+        run: |
+          if (!(Test-Path dist/api/CurrencyConverter.Api.exe) -or !(Test-Path dist/app/CurrencyConverter.app.exe)) {
+            throw 'Missing Windows executable'
+          }
+          Copy-Item Start-Converter.cmd dist/
+          Compress-Archive -Path dist/* -DestinationPath CurrencyConverter-win-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-x64
+          path: CurrencyConverter-win-x64.zip
+          compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Windows-x64
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" CurrencyConverter-win-x64.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
